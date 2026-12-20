@@ -3,17 +3,15 @@
 
 import { useEffect, useState } from "react";
 
-
-  const navigation = [
-  { name: "NEW IN", href: "/catalogo" },
-  { name: "CLOTHING", href: "/catalogo?categoria=CLOTHING" },
-  { name: "SHOES", href: "/catalogo?categoria=SHOES" },
-  { name: "BAGS", href: "/catalogo?categoria=BAGS" },
-  { name: "ACCESSORIES", href: "/catalogo?categoria=ACCESSORIES" },
-  { name: "COLLECTIONS", href: "/catalogo" },
-  { name: "ABOUT", href: "/#about" },
+const navigation = [
+  { name: "NOVIDADES", href: "/catalogo" },
+  { name: "ROUPAS", href: "/catalogo?categoria=CLOTHING" },
+  { name: "SAPATOS", href: "/catalogo?categoria=SHOES" },
+  { name: "BOLSAS", href: "/catalogo?categoria=BAGS" },
+  { name: "ACESSÓRIOS", href: "/catalogo?categoria=ACCESSORIES" },
+  { name: "COLEÇÕES", href: "/catalogo" },
+  { name: "SOBRE", href: "/#about" },
 ];
-
 
 export default function Header() {
   const [bagCount, setBagCount] = useState(0);
@@ -44,64 +42,68 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="border-b border-[#292B2E]/10 bg-[#F7F7F5]">
-      {/* Announcement */}
-      <div className="bg-[#292B2E] px-4 py-2 text-center text-[10px] tracking-[3px] text-white">
-        DISCOVER THE NEW COLLECTION — MAISON ÉLISE
+    <header className="w-full border-b border-[#292B2E]/10 bg-[#F7F7F5]">
+      {/* Faixa superior */}
+      <div className="bg-[#292B2E] px-3 py-2 text-center text-[9px] tracking-[2px] text-white sm:text-[10px] sm:tracking-[3px]">
+        DESCUBRA A NOVA COLEÇÃO — MAISON ÉLISE
       </div>
 
-      {/* Main navigation */}
-      <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-7 lg:px-16">
+      {/* Cabeçalho principal */}
+      <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-7 lg:px-16">
+        
         {/* Logo */}
-        <a href="/" aria-label="Maison Élise Home">
-          <span className="font-serif text-2xl tracking-[5px]">
+        <a href="/" aria-label="Página inicial Maison Élise" className="shrink-0">
+          <span className="font-serif text-2xl tracking-[5px] sm:text-3xl">
             M<span className="font-light">E</span>
           </span>
         </a>
 
-        {/* Desktop navigation */}
-        <nav className="hidden items-center gap-7 text-[10px] tracking-[2px] lg:flex">
+        {/* Menu desktop */}
+        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7">
           {navigation.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="transition-colors duration-300 hover:text-[#8995A1]"
+              className="whitespace-nowrap text-[9px] tracking-[1.5px] transition-colors duration-300 hover:text-[#8995A1] 2xl:text-[10px]"
             >
               {item.name}
             </a>
           ))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-4 text-[10px] tracking-widest sm:gap-5">
-          <a href="/catalogo" className="hover:text-[#8995A1]">
-            SEARCH
+        {/* Ações */}
+        <div className="flex shrink-0 items-center gap-3 text-[9px] tracking-wider sm:gap-5 sm:text-[10px]">
+          <a
+            href="/catalogo"
+            className="transition hover:text-[#8995A1]"
+          >
+            BUSCAR
           </a>
 
           <a
             href="/favoritos"
-            aria-label="Favorites"
-            className="text-lg transition hover:text-[#8995A1]"
+            aria-label="Favoritos"
+            className="text-xl transition hover:text-[#8995A1] sm:text-2xl"
           >
             ♡
           </a>
 
           <a
             href="/sacola"
-            className="transition hover:text-[#8995A1]"
+            className="whitespace-nowrap transition hover:text-[#8995A1]"
           >
-            BAG ({bagCount})
+            SACOLA ({bagCount})
           </a>
         </div>
       </div>
 
-      {/* Mobile navigation */}
-      <nav className="flex gap-6 overflow-x-auto border-t border-[#292B2E]/10 px-6 py-3 text-[9px] tracking-[2px] lg:hidden">
+      {/* Menu mobile */}
+      <nav className="flex gap-6 overflow-x-auto border-t border-[#292B2E]/10 px-5 py-4 lg:hidden">
         {navigation.map((item) => (
           <a
             key={item.name}
             href={item.href}
-            className="shrink-0 hover:text-[#8995A1]"
+            className="shrink-0 whitespace-nowrap text-[9px] tracking-[1.5px] text-[#292B2E] transition hover:text-[#8995A1]"
           >
             {item.name}
           </a>

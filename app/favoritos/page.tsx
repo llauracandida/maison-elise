@@ -21,14 +21,25 @@ const productImages: Record<string, string> = {
   "Elegant Shoulder Bag": "/images/bag.jpg",
 };
 
+const categoryLabels: Record<string, string> = {
+  CLOTHING: "ROUPAS",
+  SHOES: "SAPATOS",
+  BAGS: "BOLSAS",
+  ACCESSORIES: "ACESSÓRIOS",
+};
+
 export default function FavoritosPage() {
   const [favorites, setFavorites] = useState<FavoriteProduct[]>([]);
 
   useEffect(() => {
-    const savedFavorites = localStorage.getItem("maisonFavorites");
+    try {
+      const savedFavorites = localStorage.getItem("maisonFavorites");
 
-    if (savedFavorites) {
-      setFavorites(JSON.parse(savedFavorites));
+      if (savedFavorites) {
+        setFavorites(JSON.parse(savedFavorites));
+      }
+    } catch {
+      setFavorites([]);
     }
   }, []);
 
@@ -45,74 +56,91 @@ export default function FavoritosPage() {
     <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      <section className="mx-auto min-h-[65vh] max-w-[1400px] px-6 py-16 lg:px-16">
-        <div className="mb-12 text-center">
-          <p className="mb-4 text-[10px] tracking-[4px] text-[#8995A1]">
-            YOUR PERSONAL SELECTION
+      <section className="mx-auto min-h-[65vh] max-w-[1400px] px-5 py-14 sm:px-8 sm:py-16 lg:px-16">
+        <div className="mb-10 text-center sm:mb-12">
+          <p className="mb-4 text-[9px] tracking-[3px] text-[#8995A1] sm:text-[10px] sm:tracking-[4px]">
+            SUA SELEÇÃO PESSOAL
           </p>
 
-          <h1 className="font-serif text-4xl md:text-5xl">
-            My Favorites
+          <h1 className="font-serif text-4xl sm:text-5xl">
+            Meus favoritos
           </h1>
 
-          <p className="mt-4 text-sm text-[#777]">
-            The pieces you love, all in one place.
+          <p className="mt-4 text-sm leading-6 text-[#777]">
+            As peças que você ama, reunidas em um só lugar.
           </p>
         </div>
 
         {favorites.length === 0 ? (
-          <div className="py-20 text-center">
+          <div className="py-16 text-center sm:py-20">
             <span className="font-serif text-5xl">♡</span>
 
-            <h2 className="mt-6 font-serif text-2xl">
-              Your favorites are waiting
+            <h2 className="mt-6 font-serif text-2xl sm:text-3xl">
+              Sua seleção está esperando
             </h2>
 
-            <p className="mt-3 text-sm text-[#777]">
-              You haven't saved any pieces yet.
+            <p className="mt-3 text-sm leading-6 text-[#777]">
+              Você ainda não salvou nenhuma peça.
             </p>
 
             <a
               href="/catalogo"
-              className="mt-8 inline-block bg-[#292B2E] px-8 py-4 text-[10px] tracking-[2px] text-white transition hover:bg-[#8995A1]"
+              className="mt-8 inline-block bg-[#292B2E] px-8 py-4 text-center text-[9px] tracking-[2px] text-white transition hover:bg-[#8995A1] sm:text-[10px]"
             >
-              EXPLORE COLLECTION
+              EXPLORAR COLEÇÃO
             </a>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {favorites.map((product) => (
-              <div
-                key={product.name}
-                className="border border-[#292B2E]/10 p-6"
-              >
-                <div className="h-80 overflow-hidden bg-[#EAE9E6]">
-                  <img
-                    src={product.image || productImages[product.name] || "/images/blazer.jpg"}
-                    alt={product.name}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
+          <>
+            <div className="mb-7 border-b border-[#292B2E]/10 pb-4">
+              <p className="text-[10px] tracking-[2px] text-[#777]">
+                {favorites.length} {favorites.length === 1 ? "PEÇA SALVA" : "PEÇAS SALVAS"}
+              </p>
+            </div>
 
-                <p className="mt-5 text-[9px] tracking-[2px] text-[#8995A1]">
-                  {product.category}
-                </p>
-
-                <h2 className="mt-2 font-serif text-xl">
-                  {product.name}
-                </h2>
-
-                <p className="mt-3 text-sm">{product.price}</p>
-
-                <button
-                  onClick={() => removeFavorite(product.name)}
-                  className="mt-5 border-b border-[#292B2E] pb-1 text-[9px] tracking-[2px] transition hover:text-[#8995A1]"
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-8">
+              {favorites.map((product) => (
+                <article
+                  key={product.name}
+                  className="min-w-0"
                 >
-                  REMOVE FROM FAVORITES
-                </button>
-              </div>
-            ))}
-          </div>
+                  <div className="group relative aspect-[3/4] overflow-hidden bg-[#EAE9E6]">
+                    <img
+                      src={
+                        product.image ||
+                        productImages[product.name] ||
+                        "/images/blazer.jpg"
+                      }
+                      alt={product.name}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="pt-4 sm:pt-5">
+                    <p className="text-[8px] tracking-[1px] text-[#8995A1] sm:text-[9px] sm:tracking-[2px]">
+                      {categoryLabels[product.category] || product.category}
+                    </p>
+
+                    <h2 className="mt-2 break-words font-serif text-base sm:text-xl">
+                      {product.name}
+                    </h2>
+
+                    <p className="mt-2 text-xs sm:mt-3 sm:text-sm">
+                      {product.price}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => removeFavorite(product.name)}
+                      className="mt-4 border-b border-[#292B2E] pb-1 text-[8px] tracking-[1px] transition hover:text-[#8995A1] sm:mt-5 sm:text-[9px] sm:tracking-[2px]"
+                    >
+                      REMOVER DOS FAVORITOS
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
       </section>
 

@@ -5,20 +5,23 @@ import ProductCard from "@/components/ProductCard";
 
 const collections = [
   {
-    name: "Clothing",
-    description: "Contemporary essentials",
+    name: "Roupas",
+    description: "Essenciais contemporâneos",
+    href: "/catalogo?categoria=CLOTHING",
     image:
       "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900",
   },
   {
-    name: "Shoes",
-    description: "Designed to stand out",
+    name: "Sapatos",
+    description: "Criados para se destacar",
+    href: "/catalogo?categoria=SHOES",
     image:
       "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=900",
   },
   {
-    name: "Accessories",
-    description: "The finishing touch",
+    name: "Acessórios",
+    description: "O toque final",
+    href: "/catalogo?categoria=ACCESSORIES",
     image:
       "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900",
   },
@@ -53,71 +56,69 @@ const products = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
-
-      {/* Header */}
+    <main className="min-h-screen overflow-x-hidden bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      {/* Hero Campaign */}
+      {/* CAMPANHA PRINCIPAL */}
       <section
-        className="relative flex min-h-[620px] items-center justify-center bg-cover bg-center px-6 text-center text-white md:min-h-[750px]"
+        className="relative flex min-h-[560px] items-center justify-center bg-cover bg-center px-5 py-20 text-center text-white sm:min-h-[650px] md:min-h-[750px] md:px-8"
         style={{
           backgroundImage:
             "linear-gradient(rgba(20,22,24,0.35),rgba(20,22,24,0.45)), url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=2000')",
         }}
       >
-        <div className="max-w-3xl">
-          <p className="mb-7 text-[10px] tracking-[5px]">
-            MAISON ÉLISE — NEW SEASON
+        <div className="w-full max-w-3xl">
+          <p className="mb-6 text-[9px] tracking-[3px] sm:text-[10px] sm:tracking-[5px]">
+            MAISON ÉLISE — NOVA TEMPORADA
           </p>
 
-          <h1 className="font-serif text-6xl font-normal leading-tight md:text-8xl">
-            Wear your
+          <h1 className="font-serif text-5xl font-normal leading-tight sm:text-6xl md:text-8xl">
+            Vista sua
             <br />
-            identity.
+            identidade.
           </h1>
 
-          <p className="mx-auto mt-7 max-w-md text-xs leading-7 tracking-[1px] text-white/85">
-            Beyond trends. Beyond expectations.
-            Discover a new expression of contemporary fashion.
+          <p className="mx-auto mt-6 max-w-md text-xs leading-7 tracking-wide text-white/85 sm:mt-7 sm:text-sm">
+            Além das tendências. Além das expectativas.
+            Descubra uma nova expressão da moda contemporânea.
           </p>
 
           <a
-            href="#collections"
-            className="mt-10 inline-block border border-white px-10 py-4 text-[10px] tracking-[3px] transition duration-300 hover:bg-white hover:text-[#292B2E]"
+            href="#colecoes"
+            className="mt-8 inline-block border border-white px-7 py-4 text-[9px] tracking-[2px] transition duration-300 hover:bg-white hover:text-[#292B2E] sm:mt-10 sm:px-10 sm:text-[10px] sm:tracking-[3px]"
           >
-            DISCOVER COLLECTION
+            DESCUBRA A COLEÇÃO
           </a>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[9px] tracking-[4px] text-white/80">
-          SCROLL TO DISCOVER
+        <div className="absolute bottom-7 left-0 w-full text-center text-[8px] tracking-[3px] text-white/80 sm:bottom-8 sm:text-[9px] sm:tracking-[4px]">
+          ROLE PARA DESCOBRIR
         </div>
       </section>
 
-      {/* Collections */}
+      {/* COLEÇÕES */}
       <section
-        id="collections"
-        className="mx-auto max-w-[1500px] px-6 py-24 lg:px-16"
+        id="colecoes"
+        className="mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24"
       >
-        <div className="mb-14 text-center">
-          <p className="mb-4 text-[9px] tracking-[4px] text-[#8995A1]">
-            THE MAISON ÉLISE SELECTION
+        <div className="mb-10 text-center sm:mb-14">
+          <p className="mb-4 text-[9px] tracking-[3px] text-[#8995A1] sm:tracking-[4px]">
+            A SELEÇÃO MAISON ÉLISE
           </p>
 
-          <h2 className="font-serif text-4xl md:text-5xl">
-            Explore our universe
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl">
+            Explore nosso universo
           </h2>
 
-          <p className="mt-4 text-xs tracking-wide text-[#777]">
-            Pieces that speak without saying a word.
+          <p className="mt-4 text-xs leading-6 tracking-wide text-[#777]">
+            Peças que falam sem precisar dizer uma palavra.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {collections.map((item) => (
             <a
-              href="#new"
+              href={item.href}
               key={item.name}
               className="group block"
             >
@@ -125,11 +126,11 @@ export default function Home() {
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="h-[420px] w-full object-cover transition duration-700 group-hover:scale-105"
+                  className="h-[350px] w-full object-cover transition duration-700 group-hover:scale-105 sm:h-[400px] lg:h-[420px]"
                 />
               </div>
 
-              <div className="flex items-center justify-between border-b border-[#292B2E]/20 py-5">
+              <div className="flex items-center justify-between gap-3 border-b border-[#292B2E]/20 py-5">
                 <div>
                   <h3 className="font-serif text-2xl">
                     {item.name}
@@ -140,39 +141,41 @@ export default function Home() {
                   </p>
                 </div>
 
-                <span className="text-xl">↗</span>
+                <span className="shrink-0 text-[9px] tracking-[2px] transition-colors group-hover:text-[#8995A1]">
+                  EXPLORAR
+                </span>
               </div>
             </a>
           ))}
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* PRODUTOS EM DESTAQUE */}
       <section
-        id="new"
-        className="bg-[#F7F7F5] px-6 py-24 lg:px-16"
+        id="novidades"
+        className="bg-[#F7F7F5] px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24"
       >
         <div className="mx-auto max-w-[1500px]">
-          <div className="mb-12 flex items-end justify-between">
+          <div className="mb-10 flex flex-col gap-5 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] tracking-[3px] text-[#8995A1]">
-                CURATED FOR YOU
+              <p className="text-[9px] tracking-[3px] text-[#8995A1] sm:text-[10px]">
+                ESCOLHIDOS PARA VOCÊ
               </p>
 
-              <h2 className="mt-3 font-serif text-4xl">
-                Selected Pieces
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl">
+                Peças selecionadas
               </h2>
             </div>
 
             <a
-              href="#catalog"
-              className="border-b border-[#292B2E] pb-1 text-[10px] tracking-[2px]"
+              href="/catalogo"
+              className="w-fit border-b border-[#292B2E] pb-2 text-[9px] tracking-[2px] transition hover:text-[#8995A1] sm:text-[10px]"
             >
-              VIEW ALL
+              VER TODAS AS PEÇAS
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-8">
             {products.map((product) => (
               <ProductCard
                 key={product.name}
@@ -183,36 +186,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Brand Manifesto */}
+      {/* MANIFESTO DA MARCA */}
       <section
         id="about"
-        className="bg-[#292B2E] px-6 py-28 text-center text-[#F7F7F5]"
+        className="bg-[#292B2E] px-5 py-20 text-center text-[#F7F7F5] sm:px-8 sm:py-24 md:py-28"
       >
-        <p className="mb-7 text-[9px] tracking-[5px] text-[#8995A1]">
-          OUR PHILOSOPHY
+        <p className="mb-7 text-[9px] tracking-[4px] text-[#8995A1] sm:tracking-[5px]">
+          NOSSA FILOSOFIA
         </p>
 
-        <h2 className="mx-auto max-w-3xl font-serif text-4xl leading-tight md:text-6xl">
-          Fashion is not about fitting in.
-          It is about being yourself.
+        <h2 className="mx-auto max-w-3xl font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">
+          A moda não é sobre se encaixar.
+          É sobre ser você mesma.
         </h2>
 
-        <p className="mx-auto mt-8 max-w-lg text-xs leading-7 text-white/60">
-          Maison Élise celebrates individuality through contemporary design,
-          timeless silhouettes and the freedom to express who you are.
+        <p className="mx-auto mt-7 max-w-lg text-xs leading-7 text-white/60 sm:mt-8 sm:text-sm">
+          A Maison Élise celebra a individualidade por meio do
+          design contemporâneo, de silhuetas atemporais e da
+          liberdade de expressar quem você é.
         </p>
 
         <a
-          href="#collections"
-          className="mt-10 inline-block border border-[#8995A1] px-9 py-4 text-[9px] tracking-[3px] transition hover:bg-[#8995A1] hover:text-[#292B2E]"
+          href="#colecoes"
+          className="mt-9 inline-block border border-[#8995A1] px-7 py-4 text-[9px] tracking-[2px] transition hover:bg-[#8995A1] hover:text-[#292B2E] sm:mt-10 sm:px-9 sm:tracking-[3px]"
         >
-          DISCOVER MAISON ÉLISE
+          DESCUBRA A MAISON ÉLISE
         </a>
       </section>
 
-      {/* Footer */}
       <Footer />
-
     </main>
   );
 }

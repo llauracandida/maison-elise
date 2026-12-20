@@ -13,7 +13,7 @@ const products = [
     priceValue: 890,
     image: "/images/blazer.jpg",
     description:
-      "A timeless piece designed to redefine contemporary elegance. Featuring a sophisticated silhouette, clean lines and carefully selected details.",
+      "Uma peça atemporal que redefine a elegância contemporânea. Com silhueta sofisticada, linhas limpas e detalhes cuidadosamente selecionados.",
     colors: [
       { name: "Black", color: "#292B2E" },
       { name: "Ivory", color: "#E8E3D9" },
@@ -27,7 +27,7 @@ const products = [
     priceValue: 650,
     image: "/images/bag.jpg",
     description:
-      "A sophisticated accessory combining modern structure and timeless design. Created to bring elegance and personality to every look.",
+      "Um acessório sofisticado que combina estrutura moderna e design atemporal. Criado para trazer elegância e personalidade a cada composição.",
     colors: [
       { name: "Olive Green", color: "#66704B" },
       { name: "Moss Green", color: "#46533D" },
@@ -43,7 +43,7 @@ const products = [
     priceValue: 720,
     image: "/images/shoes.jpg",
     description:
-      "Contemporary footwear with a refined silhouette. A versatile design that combines comfort, sophistication and modern identity.",
+      "Calçado contemporâneo de silhueta refinada. Um design versátil que combina conforto, sofisticação e identidade moderna.",
     colors: [
       { name: "Black", color: "#292B2E" },
       { name: "Brown", color: "#72503B" },
@@ -57,7 +57,7 @@ const products = [
     priceValue: 290,
     image: "/images/necklace.jpg",
     description:
-      "A delicate statement piece designed to complement every style. Minimalist details meet timeless sophistication.",
+      "Uma peça delicada, criada para complementar diferentes estilos. Detalhes minimalistas encontram a sofisticação atemporal.",
     colors: [
       { name: "Silver", color: "#BFC3C7" },
       { name: "Gold", color: "#C6A15B" },
@@ -70,7 +70,7 @@ const products = [
     priceValue: 420,
     image: "/images/blazer.jpg",
     description:
-      "An effortless wardrobe essential with a relaxed silhouette and contemporary attitude. Perfect for versatile combinations.",
+      "Um essencial do guarda-roupa com caimento descontraído e atitude contemporânea. Perfeito para composições versáteis.",
     colors: [
       { name: "White", color: "#F5F3ED" },
       { name: "Light Blue", color: "#B7C9D8" },
@@ -84,7 +84,7 @@ const products = [
     priceValue: 580,
     image: "/images/bag.jpg",
     description:
-      "An elegant everyday accessory with a modern shape and refined details. Designed to complete your personal style.",
+      "Um acessório elegante para o dia a dia, com formato moderno e detalhes refinados. Criado para completar seu estilo pessoal.",
     colors: [
       { name: "Emerald Green", color: "#176B50" },
       { name: "Forest Green", color: "#244735" },
@@ -96,6 +96,31 @@ const products = [
 ];
 
 const sizes = ["XS", "S", "M", "L", "XL"];
+
+const categoryLabels: Record<string, string> = {
+  CLOTHING: "ROUPAS",
+  SHOES: "SAPATOS",
+  BAGS: "BOLSAS",
+  ACCESSORIES: "ACESSÓRIOS",
+};
+
+const colorLabels: Record<string, string> = {
+  Black: "PRETO",
+  Ivory: "MARFIM",
+  "Navy Blue": "AZUL-MARINHO",
+  "Olive Green": "VERDE-OLIVA",
+  "Moss Green": "VERDE-MUSGO",
+  "Sage Green": "VERDE-SÁLVIA",
+  Beige: "BEGE",
+  Brown: "MARROM",
+  Nude: "NUDE",
+  Silver: "PRATA",
+  Gold: "DOURADO",
+  White: "BRANCO",
+  "Light Blue": "AZUL-CLARO",
+  "Emerald Green": "VERDE-ESMERALDA",
+  "Forest Green": "VERDE-FLORESTA",
+};
 
 export default function Produto() {
   const [product, setProduct] = useState(products[0]);
@@ -120,7 +145,7 @@ export default function Produto() {
   function addToBag() {
     if (!selectedSize) {
       setAdded(false);
-      alert("Please select a size before continuing.");
+      alert("Selecione um tamanho antes de continuar.");
       return;
     }
 
@@ -157,20 +182,20 @@ export default function Produto() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
+    <main className="min-h-screen overflow-x-hidden bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      <div className="px-6 py-8">
+      <div className="px-5 py-6 sm:px-8 sm:py-8 lg:px-16">
         <a
           href="/catalogo"
-          className="text-[10px] tracking-[2px] text-[#8995A1] transition hover:text-[#292B2E]"
+          className="text-[9px] tracking-[2px] text-[#8995A1] transition hover:text-[#292B2E] sm:text-[10px]"
         >
-          ← BACK TO COLLECTION
+          VOLTAR À COLEÇÃO
         </a>
       </div>
 
-      <section className="grid grid-cols-1 gap-12 px-6 pb-24 md:grid-cols-2 md:gap-16">
-        <div className="aspect-[4/5] overflow-hidden bg-[#EAE9E6]">
+      <section className="grid grid-cols-1 gap-8 px-5 pb-16 sm:gap-12 sm:px-8 sm:pb-20 md:grid-cols-2 md:gap-12 lg:gap-20 lg:px-16 lg:pb-28">
+        <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE9E6]">
           <img
             src={product.image}
             alt={product.name}
@@ -178,43 +203,44 @@ export default function Produto() {
           />
         </div>
 
-        <div className="flex flex-col justify-center py-4 md:py-12">
-          <p className="text-[10px] tracking-[4px] text-[#8995A1]">
-            {product.category} — COLLECTION 01
+        <div className="flex min-w-0 flex-col justify-center py-2 sm:py-6 md:py-10">
+          <p className="text-[9px] tracking-[3px] text-[#8995A1] sm:text-[10px] sm:tracking-[4px]">
+            {categoryLabels[product.category]} — COLEÇÃO 01
           </p>
 
-          <h1 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
+          <h1 className="mt-4 font-serif text-3xl leading-tight sm:mt-5 sm:text-4xl lg:text-5xl">
             {product.name}
           </h1>
 
-          <p className="mt-5 text-sm tracking-wider">
+          <p className="mt-4 text-sm tracking-wider sm:mt-5">
             {product.price}
           </p>
 
-          <div className="my-8 border-t border-[#292B2E]/10" />
+          <div className="my-6 border-t border-[#292B2E]/10 sm:my-8" />
 
-          <p className="max-w-md text-sm leading-7 text-[#777]">
+          <p className="max-w-md text-xs leading-7 text-[#777] sm:text-sm">
             {product.description}
           </p>
 
-          <div className="mt-8">
-            <p className="mb-4 text-[10px] tracking-[2px]">
-              COLOR — {selectedColor.toUpperCase()}
+          <div className="mt-7 sm:mt-8">
+            <p className="mb-4 text-[9px] tracking-[2px] sm:text-[10px]">
+              COR — {colorLabels[selectedColor] || selectedColor.toUpperCase()}
             </p>
 
             <div className="flex flex-wrap gap-3">
               {product.colors.map((item) => (
                 <button
                   key={item.name}
+                  type="button"
                   onClick={() => {
                     setSelectedColor(item.name);
                     setAdded(false);
                   }}
-                  aria-label={item.name}
-                  title={item.name}
-                  className={`h-9 w-9 rounded-full border ${
+                  aria-label={colorLabels[item.name] || item.name}
+                  title={colorLabels[item.name] || item.name}
+                  className={`h-9 w-9 rounded-full border p-1 transition sm:h-10 sm:w-10 ${
                     selectedColor === item.name
-                      ? "border-[#292B2E] p-1"
+                      ? "border-[#292B2E]"
                       : "border-transparent"
                   }`}
                 >
@@ -227,14 +253,14 @@ export default function Produto() {
             </div>
           </div>
 
-          <div className="mt-8">
-            <div className="mb-4 flex items-center justify-between">
-              <p className="text-[10px] tracking-[2px]">
-                SELECT SIZE
+          <div className="mt-7 sm:mt-8">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <p className="text-[9px] tracking-[2px] sm:text-[10px]">
+                SELECIONE O TAMANHO
               </p>
 
-              <span className="text-[9px] tracking-wider text-[#8995A1]">
-                SIZE GUIDE
+              <span className="text-[8px] tracking-wider text-[#8995A1] sm:text-[9px]">
+                GUIA DE TAMANHOS
               </span>
             </div>
 
@@ -242,6 +268,7 @@ export default function Produto() {
               {sizes.map((size) => (
                 <button
                   key={size}
+                  type="button"
                   onClick={() => {
                     setSelectedSize(size);
                     setAdded(false);
@@ -259,56 +286,61 @@ export default function Produto() {
           </div>
 
           <button
+            type="button"
             onClick={addToBag}
-            className="mt-8 w-full bg-[#292B2E] py-5 text-[10px] tracking-[3px] text-white transition hover:bg-[#8995A1]"
+            className="mt-7 w-full bg-[#292B2E] py-4 text-[9px] tracking-[2.5px] text-white transition hover:bg-[#8995A1] sm:mt-8 sm:py-5 sm:text-[10px] sm:tracking-[3px]"
           >
-            {added ? "ADDED TO BAG ✓" : "ADD TO BAG"}
+            {added ? "ADICIONADO À SACOLA" : "ADICIONAR À SACOLA"}
           </button>
 
           {added && (
             <div className="mt-4 text-center">
               <p className="text-xs text-[#8995A1]">
-                Product added successfully!
+                Produto adicionado com sucesso!
               </p>
 
               <a
                 href="/sacola"
-                className="mt-3 inline-block text-[10px] tracking-[2px] underline underline-offset-4"
+                className="mt-3 inline-block text-[9px] tracking-[2px] underline underline-offset-4 sm:text-[10px]"
               >
-                VIEW MY BAG →
+                VER MINHA SACOLA
               </a>
             </div>
           )}
 
-          <div className="mt-10 border-t border-[#292B2E]/10">
+          <div className="mt-8 border-t border-[#292B2E]/10 sm:mt-10">
             <details className="border-b border-[#292B2E]/10 py-5">
-              <summary className="cursor-pointer text-[10px] tracking-[2px]">
-                PRODUCT DETAILS
+              <summary className="cursor-pointer text-[9px] tracking-[2px] sm:text-[10px]">
+                DETALHES DO PRODUTO
               </summary>
+
               <p className="mt-4 text-xs leading-7 text-[#777]">
-                A carefully selected design from the Maison Élise
-                collection, created to express individuality and
-                contemporary elegance.
+                Um design cuidadosamente selecionado da coleção
+                Maison Élise, criado para expressar individualidade
+                e elegância contemporânea.
               </p>
             </details>
 
             <details className="border-b border-[#292B2E]/10 py-5">
-              <summary className="cursor-pointer text-[10px] tracking-[2px]">
-                COMPOSITION & CARE
+              <summary className="cursor-pointer text-[9px] tracking-[2px] sm:text-[10px]">
+                COMPOSIÇÃO E CUIDADOS
               </summary>
+
               <p className="mt-4 text-xs leading-7 text-[#777]">
-                Carefully selected materials. Follow the recommended
-                care instructions to preserve the quality of the piece.
+                Materiais cuidadosamente selecionados. Siga as
+                recomendações de cuidado para preservar a qualidade
+                e a durabilidade da peça.
               </p>
             </details>
 
             <details className="border-b border-[#292B2E]/10 py-5">
-              <summary className="cursor-pointer text-[10px] tracking-[2px]">
-                SHIPPING & RETURNS
+              <summary className="cursor-pointer text-[9px] tracking-[2px] sm:text-[10px]">
+                ENTREGA E DEVOLUÇÕES
               </summary>
+
               <p className="mt-4 text-xs leading-7 text-[#777]">
-                Shipping and return information is illustrative for
-                this portfolio project.
+                As informações de entrega e devolução são
+                demonstrativas para este projeto de portfólio.
               </p>
             </details>
           </div>

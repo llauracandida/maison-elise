@@ -14,59 +14,61 @@ export default function LoginPage() {
     event.preventDefault();
 
     if (!email || !password) {
-      setMessage("Please fill in all fields.");
+      setMessage("Preencha todos os campos.");
       return;
     }
 
     localStorage.setItem("maisonUser", email);
-    setMessage("Welcome to Maison Élise!");
+    setMessage("Bem-vinda à Maison Élise!");
   }
 
   return (
     <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      <section className="flex min-h-[75vh] items-center justify-center px-6 py-16">
+      <section className="flex min-h-[75vh] items-center justify-center px-5 py-16 sm:px-8 sm:py-20">
         <div className="w-full max-w-md">
           <div className="mb-10 text-center">
-            <p className="mb-4 text-[10px] tracking-[4px] text-[#8995A1]">
-              THE MAISON ÉLISE EXPERIENCE
+            <p className="mb-4 text-[9px] tracking-[3px] text-[#8995A1] sm:text-[10px] sm:tracking-[4px]">
+              A EXPERIÊNCIA MAISON ÉLISE
             </p>
 
-            <h1 className="font-serif text-4xl">
-              Welcome Back
+            <h1 className="font-serif text-4xl sm:text-5xl">
+              Bem-vinda de volta
             </h1>
 
-            <p className="mt-3 text-sm text-[#777]">
-              Sign in to access your personal account.
+            <p className="mt-3 text-sm leading-6 text-[#777]">
+              Entre para acessar sua conta pessoal.
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
-              <label className="mb-2 block text-[10px] tracking-[2px]">
-                EMAIL ADDRESS
+              <label className="mb-2 block text-[9px] tracking-[2px] sm:text-[10px]">
+                ENDEREÇO DE E-MAIL
               </label>
 
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
+                placeholder="Seu endereço de e-mail"
+                autoComplete="email"
                 className="w-full border border-[#292B2E]/20 bg-transparent px-4 py-4 text-sm outline-none transition focus:border-[#8995A1]"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-[10px] tracking-[2px]">
-                PASSWORD
+              <label className="mb-2 block text-[9px] tracking-[2px] sm:text-[10px]">
+                SENHA
               </label>
 
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Your password"
+                placeholder="Sua senha"
+                autoComplete="current-password"
                 className="w-full border border-[#292B2E]/20 bg-transparent px-4 py-4 text-sm outline-none transition focus:border-[#8995A1]"
               />
             </div>
@@ -76,19 +78,22 @@ export default function LoginPage() {
                 href="#"
                 className="text-xs text-[#777] transition hover:text-[#8995A1]"
               >
-                Forgot password?
+                Esqueceu sua senha?
               </a>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#292B2E] py-4 text-[10px] tracking-[3px] text-white transition hover:bg-[#8995A1]"
+              className="w-full bg-[#292B2E] px-4 py-4 text-[9px] tracking-[2px] text-white transition hover:bg-[#8995A1] sm:text-[10px] sm:tracking-[3px]"
             >
-              SIGN IN
+              ENTRAR NA MINHA CONTA
             </button>
 
             {message && (
-              <p className="text-center text-sm text-[#8995A1]">
+              <p
+                role="status"
+                className="text-center text-sm text-[#8995A1]"
+              >
                 {message}
               </p>
             )}
@@ -96,13 +101,13 @@ export default function LoginPage() {
 
           <div className="my-8 border-t border-[#292B2E]/10" />
 
-          <p className="text-center text-sm text-[#777]">
-            Don't have an account?{" "}
+          <p className="text-center text-sm leading-6 text-[#777]">
+            Ainda não tem uma conta?{" "}
             <a
               href="/cadastro"
-              className="font-medium text-[#292B2E] underline underline-offset-4 hover:text-[#8995A1]"
+              className="font-medium text-[#292B2E] underline underline-offset-4 transition hover:text-[#8995A1]"
             >
-              Create account
+              Criar conta
             </a>
           </p>
         </div>

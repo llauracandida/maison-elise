@@ -15,6 +15,16 @@ type CartItem = {
   quantity: number;
 };
 
+type Customer = {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+};
+
 type Order = {
   number: string;
   items: CartItem[];
@@ -22,6 +32,7 @@ type Order = {
   totalQuantity: number;
   payment: string;
   date: string;
+  customer?: Customer;
 };
 
 const productImages: Record<string, string> = {
@@ -33,15 +44,36 @@ const productImages: Record<string, string> = {
   "Elegant Shoulder Bag": "/images/bag.jpg",
 };
 
+const paymentNames: Record<string, string> = {
+  credit: "Cartão de crédito",
+  pix: "PIX",
+  debit: "Cartão de débito",
+};
+
+const colorLabels: Record<string, string> = {
+  Black: "Preto",
+  White: "Branco",
+  Beige: "Bege",
+  Brown: "Marrom",
+  Silver: "Prata",
+  Gold: "Dourado",
+  Blue: "Azul",
+  Grey: "Cinza",
+};
+
 export default function PedidoPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const savedOrder = localStorage.getItem("maisonLastOrder");
+    try {
+      const savedOrder = localStorage.getItem("maisonLastOrder");
 
-    if (savedOrder) {
-      setOrder(JSON.parse(savedOrder));
+      if (savedOrder) {
+        setOrder(JSON.parse(savedOrder));
+      }
+    } catch {
+      setOrder(null);
     }
 
     setLoading(false);
@@ -53,17 +85,13 @@ export default function PedidoPage() {
       currency: "BRL",
     });
 
-  const paymentNames: Record<string, string> = {
-    credit: "Credit Card",
-    pix: "PIX",
-    debit: "Debit Card",
-  };
-
   if (loading) {
     return (
       <main className="min-h-screen bg-[#F7F7F5]">
         <Header />
-        <p className="py-32 text-center text-sm">LOADING...</p>
+        <p className="py-32 text-center text-xs tracking-[3px]">
+          CARREGANDO...
+        </p>
         <Footer />
       </main>
     );
@@ -75,19 +103,19 @@ export default function PedidoPage() {
         <Header />
 
         <section className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-          <h1 className="font-serif text-4xl">
-            No order found
+          <h1 className="font-serif text-3xl sm:text-4xl">
+            Nenhum pedido encontrado
           </h1>
 
-          <p className="mt-5 text-sm text-[#777]">
-            You haven't completed a demonstration order yet.
+          <p className="mt-5 max-w-md text-sm leading-7 text-[#777]">
+            Você ainda não concluiu um pedido demonstrativo.
           </p>
 
           <a
             href="/catalogo"
-            className="mt-8 bg-[#292B2E] px-10 py-5 text-[10px] tracking-[3px] text-white hover:bg-[#8995A1]"
+            className="mt-8 bg-[#292B2E] px-8 py-5 text-center text-[10px] tracking-[2px] text-white transition hover:bg-[#8995A1] sm:px-10 sm:tracking-[3px]"
           >
-            EXPLORE COLLECTION
+            EXPLORAR COLEÇÃO
           </a>
         </section>
 
@@ -96,46 +124,50 @@ export default function PedidoPage() {
     );
   }
 
+  const customer = order.customer;
+
   return (
     <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      <section className="mx-auto max-w-[1100px] px-6 py-16 md:py-24">
+      <section className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8 sm:py-20 md:px-10 md:py-24">
         <div className="text-center">
-          <p className="text-[10px] tracking-[5px] text-[#8995A1]">
+          <p className="text-[9px] tracking-[4px] text-[#8995A1] sm:text-[10px] sm:tracking-[5px]">
             MAISON ÉLISE
           </p>
 
-          <div className="mx-auto mt-8 flex h-16 w-16 items-center justify-center rounded-full border border-[#8995A1]">
-            <span className="text-3xl text-[#8995A1]">✓</span>
+          <div className="mx-auto mt-7 flex h-14 w-14 items-center justify-center rounded-full border border-[#8995A1] sm:mt-8 sm:h-16 sm:w-16">
+            <span className="text-2xl text-[#8995A1] sm:text-3xl">
+              ✓
+            </span>
           </div>
 
-          <h1 className="mt-8 font-serif text-5xl md:text-6xl">
-            Order Confirmed
+          <h1 className="mt-7 font-serif text-4xl sm:mt-8 sm:text-5xl md:text-6xl">
+            Pedido confirmado
           </h1>
 
           <p className="mt-5 text-sm text-[#777]">
-            Thank you for choosing Maison Élise.
+            Obrigada por escolher a Maison Élise.
           </p>
 
-          <p className="mt-3 text-xs text-[#8995A1]">
-            Your demonstration order has been completed successfully.
+          <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-[#8995A1]">
+            Seu pedido demonstrativo foi concluído com sucesso.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
-          <div className="border border-[#292B2E]/15 p-7 md:p-10">
+        <div className="mt-12 grid gap-6 sm:mt-16 md:grid-cols-2 md:gap-8">
+          <div className="border border-[#292B2E]/15 p-6 sm:p-8 md:p-10">
             <p className="text-[9px] tracking-[3px] text-[#8995A1]">
-              ORDER NUMBER
+              NÚMERO DO PEDIDO
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl">
+            <h2 className="mt-3 break-words font-serif text-2xl sm:text-3xl">
               {order.number}
             </h2>
 
             <div className="mt-8 border-t border-[#292B2E]/10 pt-6">
               <p className="text-[9px] tracking-[2px] text-[#8995A1]">
-                ORDER DATE
+                DATA DO PEDIDO
               </p>
 
               <p className="mt-2 text-sm">{order.date}</p>
@@ -143,29 +175,85 @@ export default function PedidoPage() {
 
             <div className="mt-6">
               <p className="text-[9px] tracking-[2px] text-[#8995A1]">
-                PAYMENT METHOD
+                FORMA DE PAGAMENTO
               </p>
 
               <p className="mt-2 text-sm">
                 {paymentNames[order.payment] || order.payment}
               </p>
             </div>
+
+            {customer && (
+              <>
+                <div className="mt-8 border-t border-[#292B2E]/10 pt-6">
+                  <p className="text-[9px] tracking-[2px] text-[#8995A1]">
+                    DADOS DO CLIENTE
+                  </p>
+
+                  {customer.fullName && (
+                    <p className="mt-3 text-sm">
+                      {customer.fullName}
+                    </p>
+                  )}
+
+                  {customer.email && (
+                    <p className="mt-2 break-all text-xs text-[#777]">
+                      {customer.email}
+                    </p>
+                  )}
+
+                  {customer.phone && (
+                    <p className="mt-2 text-xs text-[#777]">
+                      {customer.phone}
+                    </p>
+                  )}
+                </div>
+
+                {(customer.address || customer.city || customer.zip) && (
+                  <div className="mt-6">
+                    <p className="text-[9px] tracking-[2px] text-[#8995A1]">
+                      ENDEREÇO DE ENTREGA
+                    </p>
+
+                    {customer.address && (
+                      <p className="mt-3 text-sm">
+                        {customer.address}
+                      </p>
+                    )}
+
+                    {(customer.city || customer.state) && (
+                      <p className="mt-2 text-xs text-[#777]">
+                        {[customer.city, customer.state]
+                          .filter(Boolean)
+                          .join(" — ")}
+                      </p>
+                    )}
+
+                    {customer.zip && (
+                      <p className="mt-2 text-xs text-[#777]">
+                        CEP: {customer.zip}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
           </div>
 
-          <div className="bg-[#EAE9E6] p-7 md:p-10">
+          <div className="bg-[#EAE9E6] p-6 sm:p-8 md:p-10">
             <p className="text-[9px] tracking-[3px] text-[#8995A1]">
-              ORDER SUMMARY
+              RESUMO DO PEDIDO
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl">
-              Your Selection
+            <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
+              Sua seleção
             </h2>
 
             <div className="mt-7 space-y-4">
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex gap-4 border-b border-[#292B2E]/10 pb-4"
+                  className="flex gap-3 border-b border-[#292B2E]/10 pb-4 sm:gap-4"
                 >
                   <div className="h-24 w-20 shrink-0 overflow-hidden bg-[#D8D6D1]">
                     <img
@@ -175,17 +263,17 @@ export default function PedidoPage() {
                     />
                   </div>
 
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium">
                       {item.name}
                     </p>
 
                     <p className="mt-2 text-[10px] text-[#777]">
-                      {item.color} / {item.size}
+                      {colorLabels[item.color] || item.color} / {item.size}
                     </p>
 
                     <p className="mt-1 text-[10px] text-[#777]">
-                      Quantity: {item.quantity}
+                      Quantidade: {item.quantity}
                     </p>
 
                     <p className="mt-2 text-xs">
@@ -196,15 +284,15 @@ export default function PedidoPage() {
               ))}
             </div>
 
-            <div className="mt-6 flex justify-between text-xs">
+            <div className="mt-6 flex justify-between gap-4 text-xs">
               <span className="text-[#777]">
-                Total items
+                Total de peças
               </span>
 
               <span>{order.totalQuantity}</span>
             </div>
 
-            <div className="mt-6 flex justify-between border-t border-[#292B2E]/15 pt-6">
+            <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#292B2E]/15 pt-6">
               <span className="text-[10px] tracking-[2px]">
                 TOTAL
               </span>
@@ -219,13 +307,18 @@ export default function PedidoPage() {
         <div className="mt-12 text-center">
           <a
             href="/"
-            className="inline-block bg-[#292B2E] px-12 py-5 text-[10px] tracking-[3px] text-white transition hover:bg-[#8995A1]"
+            className="inline-block w-full bg-[#292B2E] px-8 py-5 text-center text-[10px] tracking-[2px] text-white transition hover:bg-[#8995A1] sm:w-auto sm:px-12 sm:tracking-[3px]"
           >
-            BACK TO HOME
+            VOLTAR AO INÍCIO
           </a>
 
           <p className="mt-6 text-[9px] tracking-[2px] text-[#999]">
             WEAR YOUR IDENTITY.
+          </p>
+
+          <p className="mx-auto mt-4 max-w-md text-[10px] leading-5 text-[#999]">
+            Esta é uma experiência demonstrativa. Nenhuma compra ou
+            cobrança real foi realizada.
           </p>
         </div>
       </section>

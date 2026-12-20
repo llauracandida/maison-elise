@@ -15,88 +15,94 @@ export default function CadastroPage() {
     event.preventDefault();
 
     if (!name || !email || !password) {
-      setMessage("Please fill in all fields.");
+      setMessage("Preencha todos os campos.");
       return;
     }
 
     localStorage.setItem("maisonUser", email);
     localStorage.setItem("maisonName", name);
 
-    setMessage("Your account has been created successfully!");
+    setMessage("Sua conta foi criada com sucesso!");
   }
 
   return (
     <main className="min-h-screen bg-[#F7F7F5] text-[#292B2E]">
       <Header />
 
-      <section className="flex min-h-[75vh] items-center justify-center px-6 py-16">
+      <section className="flex min-h-[75vh] items-center justify-center px-5 py-16 sm:px-8 sm:py-20">
         <div className="w-full max-w-md">
           <div className="mb-10 text-center">
-            <p className="mb-4 text-[10px] tracking-[4px] text-[#8995A1]">
-              JOIN THE MAISON ÉLISE WORLD
+            <p className="mb-4 text-[9px] tracking-[3px] text-[#8995A1] sm:text-[10px] sm:tracking-[4px]">
+              FAÇA PARTE DO UNIVERSO MAISON ÉLISE
             </p>
 
-            <h1 className="font-serif text-4xl">
-              Create Account
+            <h1 className="font-serif text-4xl sm:text-5xl">
+              Criar conta
             </h1>
 
-            <p className="mt-3 text-sm text-[#777]">
-              Discover a more personal fashion experience.
+            <p className="mt-3 text-sm leading-6 text-[#777]">
+              Descubra uma experiência de moda ainda mais pessoal.
             </p>
           </div>
 
           <form onSubmit={handleRegister} className="space-y-6">
             <div>
-              <label className="mb-2 block text-[10px] tracking-[2px]">
-                FULL NAME
+              <label className="mb-2 block text-[9px] tracking-[2px] sm:text-[10px]">
+                NOME COMPLETO
               </label>
 
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
+                placeholder="Seu nome completo"
+                autoComplete="name"
                 className="w-full border border-[#292B2E]/20 bg-transparent px-4 py-4 text-sm outline-none transition focus:border-[#8995A1]"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-[10px] tracking-[2px]">
-                EMAIL ADDRESS
+              <label className="mb-2 block text-[9px] tracking-[2px] sm:text-[10px]">
+                ENDEREÇO DE E-MAIL
               </label>
 
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
+                placeholder="Seu endereço de e-mail"
+                autoComplete="email"
                 className="w-full border border-[#292B2E]/20 bg-transparent px-4 py-4 text-sm outline-none transition focus:border-[#8995A1]"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-[10px] tracking-[2px]">
-                PASSWORD
+              <label className="mb-2 block text-[9px] tracking-[2px] sm:text-[10px]">
+                SENHA
               </label>
 
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a password"
+                placeholder="Crie uma senha"
+                autoComplete="new-password"
                 className="w-full border border-[#292B2E]/20 bg-transparent px-4 py-4 text-sm outline-none transition focus:border-[#8995A1]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#292B2E] py-4 text-[10px] tracking-[3px] text-white transition hover:bg-[#8995A1]"
+              className="w-full bg-[#292B2E] px-4 py-4 text-[9px] tracking-[2px] text-white transition hover:bg-[#8995A1] sm:text-[10px] sm:tracking-[3px]"
             >
-              CREATE ACCOUNT
+              CRIAR MINHA CONTA
             </button>
 
             {message && (
-              <p className="text-center text-sm text-[#8995A1]">
+              <p
+                role="status"
+                className="text-center text-sm text-[#8995A1]"
+              >
                 {message}
               </p>
             )}
@@ -104,13 +110,13 @@ export default function CadastroPage() {
 
           <div className="my-8 border-t border-[#292B2E]/10" />
 
-          <p className="text-center text-sm text-[#777]">
-            Already have an account?{" "}
+          <p className="text-center text-sm leading-6 text-[#777]">
+            Já possui uma conta?{" "}
             <a
               href="/login"
-              className="font-medium text-[#292B2E] underline underline-offset-4 hover:text-[#8995A1]"
+              className="font-medium text-[#292B2E] underline underline-offset-4 transition hover:text-[#8995A1]"
             >
-              Sign in
+              Entrar
             </a>
           </p>
         </div>
